@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Hridya D R ❤️</title>
+
+  <style>
+    :root{
+      --pink:#ff2d6f;
+      --bg1:#fff0f6;
+      --bg2:#ffe6f0;
+      --text:#1d1d1d;
+      --card:#ffffffcc;
+      --shadow: 0 18px 55px rgba(0,0,0,0.08);
+    }
+
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background: radial-gradient(circle at top, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    /* Floating hearts background */
+    .hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      overflow:hidden;
+    }
+    .heart{
+      position:absolute;
+      bottom:-40px;
+      font-size:18px;
+      opacity:0.6;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.08));
+    }
+    @keyframes floatUp{
+      from{ transform: translateY(0) translateX(0) rotate(0deg); }
+      to{ transform: translateY(-110vh) translateX(30px) rotate(25deg); }
+    }
+
+    /* Confetti */
+    .confetti{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index: 50;
+      overflow:hidden;
+      display:none;
+    }
+    .confetti.show{ display:block; }
+    .piece{
+      position:absolute;
+      top:-20px;
+      width: 10px;
+      height: 16px;
+      opacity:0.9;
+      border-radius: 3px;
+      animation: fall linear forwards;
+    }
+    @keyframes fall{
+      to{ transform: translateY(110vh) rotate(360deg); }
+    }
+
+    /* Layout */
+    .wrap{
+      position:relative;
+      z-index:1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 22px 16px 60px;
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid rgba(255,45,111,0.12);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      margin-top: 16px;
+    }
+
+    .title{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .dot{
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 8px 18px rgba(255,45,111,0.3);
+    }
+
+    .badge{
+      display:inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,45,111,0.1);
+      color: var(--pink);
+      font-weight: 800;
+      letter-spacing:0.3px;
+      margin-bottom: 10px;
+    }
+
+    h1{
+      margin: 8px 0 10px;
+      font-size: clamp(26px, 4vw, 44px);
+      line-height:1.1;
+      color:#111;
+    }
+
+    .sub{
+      margin: 0 auto;
+      max-width: 760px;
+      font-size: 16px;
+      line-height:1.7;
+      opacity:0.92;
+    }
+
+    .ctaRow{
+      margin-top: 14px;
+      display:flex;
+      gap: 12px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    button{
+      border:0;
+      cursor:pointer;
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 15px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    button:active{ transform: scale(0.98); }
+
+    .btnPrimary{
+      background: var(--pink);
+      color: white;
+      box-shadow: 0 16px 35px rgba(255,45,111,0.25);
+    }
+    .btnGhost{
+      background: rgba(0,0,0,0.06);
+      color:#111;
+    }
+
+    /* Password screen */
+    .lockScreen{
+      min-height: 92vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 20px;
+    }
+    .lockCard{
+      width: min(520px, 100%);
+      background: white;
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: 0 30px 90px rgba(0,0,0,0.18);
+      text-align:center;
+      border: 1px solid rgba(255,45,111,0.18);
+    }
+    .lockCard h2{
+      margin: 8px 0 10px;
+      color: var(--pink);
+      font-size: 26px;
+    }
+    .lockCard p{
+      margin: 0 0 14px;
+      line-height:1.8;
+      opacity:0.9;
+    }
+    .lockInputRow{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top: 12px;
+    }
+    input{
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,0.16);
+      font-size: 15px;
+      width: 220px;
+      outline:none;
+      text-align:center;
+      font-weight:800;
+      letter-spacing:0.4px;
+    }
+    .hint{
+      font-size: 13px;
+      opacity:0.7;
+      margin-top: 10px;
+    }
+    .error{
+      margin-top: 10px;
+      font-weight: 900;
+    }
+
+    /* Hidden content */
+    #siteContent{
+      display:none;
+      animation: fadeIn .45s ease;
+    }
+    @keyframes fadeIn{
+      from{ opacity:0; transform: translateY(10px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    /* WhatsApp chat timeline */
+    .chatWrap{
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(0,0,0,0.05);
+      border-radius: 22px;
+      padding: 14px;
+    }
+
+    .chatRow{
+      display:flex;
+      margin: 10px 0;
+      gap: 10px;
+      align-items:flex-end;
+    }
+    .left{ justify-content:flex-start; }
+    .right{ justify-content:flex-end; }
+
+    .bubble{
+      max-width: 78%;
+      padding: 12px 14px;
+      border-radius: 18px;
+      line-height:1.55;
+      font-weight: 700;
+      position:relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    }
+    .fromHer{
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    .fromMe{
+      background: rgba(255,45,111,0.12);
+      border: 1px solid rgba(255,45,111,0.18);
+    }
+    .miniBtn{
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+      background: rgba(0,0,0,0.06);
+    }
+
+    /* Gallery timeline */
+    .photoTimeline{
+      display:grid;
+      gap: 12px;
+    }
+    .photoItem{
+      display:grid;
+      grid-template-columns: 110px 1fr;
+      gap: 12px;
+      align-items:center;
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(0,0,0,0.05);
+      border-radius: 20px;
+      padding: 12px;
+    }
+    .phBox{
+      width:110px;
+      height:110px;
+      border-radius: 18px;
+      background: rgba(0,0,0,0.05);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:900;
+      opacity:0.55;
+      overflow:hidden;
+    }
+    .phBox img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .phText h3{
+      margin:0;
+      font-size: 15px;
+    }
+    .phText p{
+      margin: 6px 0 0;
+      opacity:0.85;
+      line-height:1.6;
+      font-size: 14px;
+    }
+
+    /* Reasons */
+    .reasonBox{
+      background: rgba(255,255,255,0.55);
+      border: 1px dashed rgba(255,45,111,0.35);
+      border-radius: 18px;
+      padding: 16px;
+      line-height:1.7;
+      min-height: 92px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      font-weight:900;
+    }
+
+    /* Modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,0.35);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      z-index: 40;
+    }
+    .modal.open{ display:flex; }
+    .modalCard{
+      max-width: 560px;
+      width: 100%;
+      background: white;
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+      text-align:center;
+      position:relative;
+    }
+    .modalCard h2{
+      margin: 4px 0 10px;
+      color: var(--pink);
+    }
+    .modalCard p{
+      margin: 0;
+      line-height:1.8;
+      font-size: 15px;
+    }
+    .close{
+      position:absolute;
+      right: 12px;
+      top: 10px;
+      background: rgba(0,0,0,0.06);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-weight: 900;
+    }
+
+    .footer{
+      margin-top: 12px;
+      text-align:center;
+      opacity:0.8;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Floating hearts -->
+  <div class="hearts" id="hearts"></div>
+
+  <!-- Confetti -->
+  <div class="confetti" id="confetti"></div>
+
+  <!-- LOCK SCREEN -->
+  <div class="lockScreen" id="lockScreen">
+    <div class="lockCard">
+      <div class="badge">🔐 Private Love Page</div>
+      <h2>For Hridya D R ❤️</h2>
+      <p>
+        This page is locked because it contains our story 🥹💗<br>
+        Enter our special date to unlock.
+      </p>
+
+      <div class="lockInputRow">
+        <input id="passInput" placeholder="DD/MM/YYYY" maxlength="10" />
+        <button class="btnPrimary" onclick="unlock()">Unlock 💌</button>
+      </div>
+
+      <div class="hint">
+        Format: <b>01/01/2001</b> (example)
+      </div>
+
+      <div class="error" id="lockError"></div>
+    </div>
+  </div>
+
+  <!-- MAIN SITE CONTENT -->
+  <div id="siteContent">
+    <div class="wrap">
+
+      <!-- HERO -->
+      <div class="card" style="text-align:center;">
+        <div class="badge">💌 5th Love Anniversary</div>
+        <h1>Happy 5th Love Anniversary, Hridya D R ❤️</h1>
+        <p class="sub">
+          From school-time love… to forever.  
+          Thank you for choosing me, believing in us, and staying with me through everything.
+          <br><br>
+          <b>Today I celebrate you.</b> And I celebrate <b>us</b>.
+        </p>
+
+        <div class="ctaRow">
+          <button class="btnPrimary" onclick="openSurprise()">Click for a Surprise 💝</button>
+          <button class="btnGhost" onclick="scrollToSection('chatSec')">Our Chats 💬</button>
+          <button class="btnGhost" onclick="scrollToSection('reasonsSec')">Reasons ❤️</button>
+          <button class="btnGhost" onclick="scrollToSection('photosSec')">Photos 📸</button>
+        </div>
+
+        <div class="footer">Made with love by Krishnanunni 💗</div>
+      </div>
+
+      <!-- CHAT TIMELINE -->
+      <div class="card" id="chatSec">
+        <div class="title"><span class="dot"></span> Our Chats (5 years in 8 messages)</div>
+
+        <p style="margin:0 0 12px; opacity:0.88; line-height:1.7;">
+          It started with arrogance 😏… and ended with a love that feels like home 🏡❤️  
+          Click the date button on each message to see when it happened.
+        </p>
+
+        <div class="chatWrap">
+
+          <!-- 1 -->
+          <div class="chatRow left">
+            <div class="bubble fromHer">
+              Don't msg me plzzz
+            </div>
+            <button class="miniBtn" onclick="showDate('Nov 26, 2020')">📅 Date</button>
+          </div>
+
+          <!-- 2 -->
+          <div class="chatRow left">
+            <div class="bubble fromHer">
+              Athinu Njan endh venam
+            </div>
+            <button class="miniBtn" onclick="showDate('Jan 13, 2021')">📅 Date</button>
+          </div>
+
+          <!-- 3 -->
+          <div class="chatRow left">
+            <div class="bubble fromHer">
+              Status ittillenkil orakkam varoole😠
+            </div>
+            <button class="miniBtn" onclick="showDate('Jan 23, 2021')">📅 Date</button>
+          </div>
+
+          <!-- 4 -->
+          <div class="chatRow left">
+            <div class="bubble fromHer">
+              Athentha... nallathalle Paranjath.. pinnentha thanks parnjal..
+            </div>
+            <button class="miniBtn" onclick="showDate('Feb 7, 2021')">📅 Date</button>
+          </div>
+
+          <!-- 5 (Proposal) -->
+          <div class="chatRow right">
+            <div class="bubble fromMe">
+              Ishtano?
+            </div>
+            <button class="miniBtn" onclick="showDate('Feb 8, 2021')">📅 Date</button>
+          </div>
+
+          <div class="chatRow left">
+            <div class="bubble fromHer">
+              Inn propose day alle😁 njn chettane propose cheythirikkunnu... pore ❤️
+            </div>
+            <button class="miniBtn" onclick="showDate('Feb 8, 2021')">📅 Date</button>
+          </div>
+
+          <!-- 6 -->
+          <div class="chatRow left">
+            <div class="bubble fromHer">
+              Ishtamaan enikk orupaad.. Athreyullu❤️
+            </div>
+            <button class="miniBtn" onclick="showDate('Feb 8, 2025')">📅 Date</button>
+          </div>
+
+          <!-- 7 -->
+          <div class="chatRow left">
+            <div class="bubble fromHer">
+              Happy fifth love anniversary... my soul🥳🎊🎉😗🫂
+            </div>
+            <button class="miniBtn" onclick="showDate('Feb 8, 2026')">📅 Date</button>
+          </div>
+
+        </div>
+
+        <div class="footer">
+          (From “Don’t msg me” to “my soul” 😭❤️ — that’s our love story.)
+        </div>
+      </div>
+
+      <!-- REASONS -->
+      <div class="card" id="reasonsSec">
+        <div class="title"><span class="dot"></span> Click for a Reason I Love You</div>
+
+        <div class="reasonBox" id="reasonBox">
+          Click the button below ❤️
+        </div>
+
+        <div class="ctaRow" style="margin-top:12px;">
+          <button class="btnPrimary" onclick="newReason()">Give me one reason 😭</button>
+          <button class="btnGhost" onclick="resetReasons()">Reset 🔁</button>
+        </div>
+
+        <div class="footer">
+          (Every click is a new reason. Some are cute. Some are emotional. Some are deadly.)
+        </div>
+      </div>
+
+      <!-- PHOTO TIMELINE -->
+      <div class="card" id="photosSec">
+        <div class="title"><span class="dot"></span> Photo Timeline (Old → New)</div>
+
+        <p style="margin:0 0 12px; opacity:0.88; line-height:1.7;">
+          This is a photo timeline.  
+          You can replace the placeholders with your real photos in GitHub easily.
+        </p>
+
+        <div class="photoTimeline">
+
+          <div class="photoItem">
+            <div class="phBox">Old 1</div>
+            <div class="phText">
+              <h3>📸 Early Days</h3>
+              <p>That time when love was shy… but real.</p>
+            </div>
+          </div>
+
+          <div class="photoItem">
+            <div class="phBox">Old 2</div>
+            <div class="phText">
+              <h3>💍 Engagement Era</h3>
+              <p>Feb 8, 2021 — our forever started officially.</p>
+            </div>
+          </div>
+
+          <div class="photoItem">
+            <div class="phBox">Mid</div>
+            <div class="phText">
+              <h3>🌿 Growing Together</h3>
+              <p>We didn’t just love… we grew.</p>
+            </div>
+          </div>
+
+          <div class="photoItem">
+            <div class="phBox">New 1</div>
+            <div class="phText">
+              <h3>🏡 Married Life</h3>
+              <p>Now you’re my home, my peace, my best friend.</p>
+            </div>
+          </div>
+
+          <div class="photoItem">
+            <div class="phBox">New 2</div>
+            <div class="phText">
+              <h3>❤️ Still in Love</h3>
+              <p>5 years later… still butterflies.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="footer">
+          (Want me to help you add real photos? Just say “tell me photo steps” 😄)
+        </div>
+      </div>
+
+      <!-- SURPRISE BUTTON SECTION -->
+      <div class="card" style="text-align:center;">
+        <div class="title" style="justify-content:center;"><span class="dot"></span> One More Surprise 😌💝</div>
+        <p style="margin:0; line-height:1.8; opacity:0.9;">
+          If you smile while reading this… my job is done 😭❤️
+        </p>
+        <div class="ctaRow">
+          <button class="btnPrimary" onclick="openSurprise()">Open Surprise 💗</button>
+          <button class="btnGhost" onclick="blastConfetti()">Celebrate 🎉</button>
+        </div>
+      </div>
+
+      <!-- MARRY ME AGAIN -->
+      <div class="card" style="text-align:center;">
+        <div class="title" style="justify-content:center;"><span class="dot"></span> Marry Me Again? 😏💍</div>
+
+        <p style="margin:0 0 12px; line-height:1.8; opacity:0.9;">
+          Hridya D R… will you choose me again? 🥺❤️
+        </p>
+
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; position:relative; min-height:70px;">
+          <button class="btnPrimary" onclick="yesClicked()">YES ❤️</button>
+          <button class="btnGhost" id="noBtn" onmouseover="runAway()" onclick="runAway()">NO 😏</button>
+        </div>
+
+        <p id="yesText" style="margin-top:12px; font-weight:900; color:var(--pink);"></p>
+      </div>
+
+      <!-- FINAL NOTE -->
+      <div class="card" style="text-align:center;">
+        <div class="title" style="justify-content:center;"><span class="dot"></span> Final Love Note</div>
+
+        <p style="margin:0; line-height:1.95; font-size:16px;">
+          <b>Hridya</b>, you’re not just my love.<br>
+          You’re my best friend, my peace, my home. 🏡❤️
+          <br><br>
+          The girl who once said “Don’t msg me plzzz”…<br>
+          is now the one who calls me <b>“my soul”</b> 🫂🥹
+          <br><br>
+          <span style="color:var(--pink); font-weight:900;">
+            5 years down… forever to go.
+          </span>
+        </p>
+
+        <div class="footer" style="margin-top:12px;">
+          Happy 5th Love Anniversary ❤️
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Surprise Modal -->
+  <div class="modal" id="modal">
+    <div class="modalCard">
+      <button class="close" onclick="closeSurprise()">✖</button>
+      <h2>💝 Surprise for you</h2>
+      <p>
+        I didn’t just fall in love with you once…<br>
+        I fall in love with you again and again — every day.
+        <br><br>
+        Thank you for choosing me, loving me, and staying with me.<br>
+        <b>Happy 5th Love Anniversary, Hridya D R ❤️</b>
+        <br><br>
+        <span style="color:#ff2d6f; font-weight:900;">
+          “Ishtamanu” — forever.
+        </span>
+      </p>
+
+      <div class="ctaRow" style="margin-top:16px;">
+        <button class="btnPrimary" onclick="blastConfetti()">Celebrate 🎉</button>
+        <button class="btnGhost" onclick="closeSurprise()">Aww okay 🥹</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== Floating hearts =====
+    const hearts = document.getElementById("hearts");
+    const heartEmojis = ["❤️","💖","💘","💕","💗","💞"];
+
+    function makeHeart(){
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+      h.style.left = Math.random()*100 + "vw";
+      h.style.animationDuration = (6 + Math.random()*8) + "s";
+      h.style.fontSize = (14 + Math.random()*22) + "px";
+      h.style.opacity = (0.25 + Math.random()*0.6);
+      hearts.appendChild(h);
+      setTimeout(() => h.remove(), 14000);
+    }
+    setInterval(makeHeart, 420);
+    for(let i=0;i<14;i++) setTimeout(makeHeart, i*180);
+
+    // ===== Confetti =====
+    const confetti = document.getElementById("confetti");
+    function blastConfetti(){
+      confetti.innerHTML = "";
+      confetti.classList.add("show");
+
+      const pieces = 130;
+      for(let i=0;i<pieces;i++){
+        const p = document.createElement("div");
+        p.className = "piece";
+        p.style.left = Math.random()*100 + "vw";
+        p.style.animationDuration = (2.2 + Math.random()*2.6) + "s";
+        p.style.transform = `rotate(${Math.random()*360}deg)`;
+        p.style.background = `hsl(${Math.random()*360}, 90%, 60%)`;
+        p.style.width = (6 + Math.random()*10) + "px";
+        p.style.height = (10 + Math.random()*16) + "px";
+        confetti.appendChild(p);
+        setTimeout(()=>p.remove(), 5200);
+      }
+
+      setTimeout(()=>confetti.classList.remove("show"), 4200);
+    }
+
+    // ===== Unlock system =====
+    const correctPassword = "08/02/2021";
+
+    function unlock(){
+      const val = document.getElementById("passInput").value.trim();
+      const err = document.getElementById("lockError");
+
+      if(val === correctPassword){
+        err.style.color = "var(--pink)";
+        err.innerText = "Access granted 🥹❤️";
+        setTimeout(() => {
+          document.getElementById("lockScreen").style.display = "none";
+          document.getElementById("siteContent").style.display = "block";
+          blastConfetti();
+        }, 600);
+      } else {
+        err.style.color = "#222";
+        err.innerText = "Wrong date 😏 Try again, my love ❤️";
+      }
+    }
+
+    // Allow Enter key
+    document.getElementById("passInput").addEventListener("keydown", (e)=>{
+      if(e.key === "Enter") unlock();
+    });
+
+    // ===== Smooth scroll =====
+    function scrollToSection(id){
+      document.getElementById(id).scrollIntoView({behavior:"smooth", block:"start"});
+    }
+
+    // ===== Date popup =====
+    function showDate(dateText){
+      alert("📅 " + dateText);
+    }
+
+    // ===== Reasons generator =====
+    const reasons = [
+      "Because you are my peace. 🕊️",
+      "Because your smile fixes my entire day. 🥹",
+      "Because you stayed when life got tough. ❤️",
+      "Because you’re my best friend and my love in one person.",
+      "Because you make ordinary moments feel magical ✨",
+      "Because you believed in us from the beginning.",
+      "Because you’re strong, kind, and beautiful inside-out.",
+      "Because your love feels like home 🏡",
+      "Because you’re the reason I try harder in life.",
+      "Because you’re my favorite person… forever.",
+      "Because you said “Ishtamanu” and my heart never recovered 😭❤️",
+      "Because every version of you is lovable.",
+      "Because we grew up together… and we’re still growing.",
+      "Because your presence is my comfort.",
+      "Because I’d choose you again. Always."
+    ];
+
+    let used = [];
+    const box = document.getElementById("reasonBox");
+
+    function newReason(){
+      if(used.length === reasons.length){
+        box.innerHTML = "Okay stop 😭❤️ You already know I love you endlessly.";
+        return;
+      }
+
+      let r;
+      do{
+        r = reasons[Math.floor(Math.random()*reasons.length)];
+      }while(used.includes(r));
+
+      used.push(r);
+      box.innerHTML = r;
+    }
+
+    function resetReasons(){
+      used = [];
+      box.innerHTML = "Reset done 💗 Now click again!";
+    }
+
+    // ===== Surprise modal =====
+    const modal = document.getElementById("modal");
+    function openSurprise(){
+      modal.classList.add("open");
+    }
+    function closeSurprise(){
+      modal.classList.remove("open");
+    }
+
+    // ===== Marry me again (NO runs away) =====
+    function runAway(){
+      const noBtn = document.getElementById("noBtn");
+      const x = Math.random() * 240 - 120;
+      const y = Math.random() * 140 - 70;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function yesClicked(){
+      document.getElementById("yesText").innerText = "I KNEW ITTT 😭❤️💍";
+      blastConfetti();
+    }
+  </script>
+</body>
+</html>
